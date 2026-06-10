@@ -1,0 +1,436 @@
+:root {
+  color-scheme: light;
+  --ink: #101713;
+  --muted: #53605a;
+  --accent: #2d5d45;
+  --surface: rgba(250, 251, 248, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --line: rgba(16, 23, 19, 0.14);
+  --shadow: rgba(31, 45, 37, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--ink);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background:
+    linear-gradient(90deg, rgba(244, 247, 242, 0.95), rgba(244, 247, 242, 0.72) 42%, rgba(244, 247, 242, 0.26)),
+    linear-gradient(180deg, rgba(16, 23, 19, 0.06), rgba(16, 23, 19, 0.28)),
+    url("./assets/daily-quote-background.png") center / cover no-repeat fixed;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  background: var(--ink);
+  cursor: pointer;
+  font-weight: 720;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100dvh;
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 40px) clamp(18px, 6vw, 80px) clamp(24px, 6vw, 80px);
+  grid-template-rows: auto 1fr;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 780;
+}
+
+.nav-links {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid rgba(16, 23, 19, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(14px);
+}
+
+.nav-links a {
+  min-width: 86px;
+  padding: 9px 14px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.nav-links a[aria-current="page"] {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 22px rgba(31, 45, 37, 0.12);
+}
+
+.quote-layout {
+  display: grid;
+  align-items: center;
+}
+
+.quote-surface {
+  position: relative;
+  width: min(100%, 760px);
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 28px 70px var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.quote-surface::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+}
+
+.quote-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: clamp(36px, 6vw, 72px);
+  color: var(--muted);
+  font-size: clamp(0.78rem, 1.4vw, 0.92rem);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.quote-meta span {
+  color: var(--accent);
+}
+
+blockquote {
+  position: relative;
+  margin: 0;
+}
+
+blockquote::before {
+  content: "“";
+  position: absolute;
+  top: -0.42em;
+  left: -0.1em;
+  color: rgba(45, 93, 69, 0.16);
+  font-family: Georgia, serif;
+  font-size: clamp(7rem, 18vw, 13rem);
+  line-height: 1;
+}
+
+blockquote p {
+  position: relative;
+  max-width: 16ch;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(2.45rem, 7vw, 5.4rem);
+  font-weight: 760;
+  line-height: 1.04;
+}
+
+blockquote footer {
+  min-height: 1.7em;
+  margin-top: clamp(24px, 4vw, 36px);
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 620;
+  line-height: 1.5;
+}
+
+blockquote footer::before {
+  content: "";
+  display: inline-block;
+  width: 42px;
+  height: 1px;
+  margin-right: 14px;
+  vertical-align: middle;
+  background: var(--accent);
+}
+
+.admin-layout {
+  display: grid;
+  width: min(100%, 980px);
+  margin: 0 auto;
+  align-content: start;
+  gap: 22px;
+}
+
+.admin-header {
+  padding-top: clamp(18px, 5vw, 52px);
+}
+
+.section-kicker {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 760;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 7vw, 5.6rem);
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.quote-form,
+.saved-section {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-strong);
+  box-shadow: 0 22px 56px rgba(31, 45, 37, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.quote-form {
+  display: grid;
+  gap: 18px;
+  padding: clamp(20px, 4vw, 32px);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 720;
+}
+
+textarea,
+input {
+  width: 100%;
+  border: 1px solid rgba(16, 23, 19, 0.18);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 1rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 140px;
+  padding: 14px 15px;
+}
+
+input {
+  height: 48px;
+  padding: 0 15px;
+}
+
+textarea:focus,
+input:focus {
+  border-color: rgba(45, 93, 69, 0.78);
+  box-shadow: 0 0 0 4px rgba(45, 93, 69, 0.12);
+}
+
+.form-error {
+  margin: 0;
+  color: #9f1d1d;
+  font-size: 0.94rem;
+  font-weight: 690;
+}
+
+.saved-section {
+  display: grid;
+  gap: 0;
+  overflow: hidden;
+}
+
+.saved-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px clamp(20px, 4vw, 32px);
+  border-bottom: 1px solid var(--line);
+}
+
+.saved-header span {
+  display: grid;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 10px;
+  place-items: center;
+  border-radius: 7px;
+  color: var(--accent);
+  background: rgba(45, 93, 69, 0.09);
+  font-weight: 780;
+}
+
+.saved-list {
+  display: grid;
+}
+
+.saved-quote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 18px;
+  padding: 22px clamp(20px, 4vw, 32px);
+  border-bottom: 1px solid var(--line);
+}
+
+.saved-quote:last-child {
+  border-bottom: 0;
+}
+
+.saved-quote p {
+  grid-column: 1;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 720;
+  line-height: 1.35;
+}
+
+.saved-quote footer {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 620;
+}
+
+.saved-quote button {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  min-width: 72px;
+  color: var(--ink);
+  background: rgba(16, 23, 19, 0.08);
+}
+
+.empty-copy {
+  margin: 0;
+  padding: 24px clamp(20px, 4vw, 32px);
+  color: var(--muted);
+  font-weight: 650;
+}
+
+@media (max-width: 680px) {
+  body {
+    background:
+      linear-gradient(180deg, rgba(244, 247, 242, 0.96), rgba(244, 247, 242, 0.76)),
+      url("./assets/daily-quote-background.png") center / cover no-repeat fixed;
+  }
+
+  .app-shell {
+    padding: 16px 18px 18px;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nav-links a {
+    min-width: 0;
+  }
+
+  .quote-layout {
+    align-items: end;
+  }
+
+  .quote-surface {
+    padding: 26px;
+  }
+
+  .quote-surface::before {
+    inset: 10px;
+  }
+
+  .quote-meta {
+    margin-bottom: 34px;
+    gap: 8px;
+  }
+
+  blockquote p {
+    max-width: 14ch;
+    font-size: clamp(2.05rem, 10vw, 3.8rem);
+    line-height: 1.06;
+  }
+
+  .saved-quote {
+    grid-template-columns: 1fr;
+  }
+
+  .saved-quote button {
+    grid-row: auto;
+    grid-column: 1;
+    justify-self: start;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .quote-surface,
+  .quote-form,
+  .saved-section {
+    background: var(--surface-strong);
+  }
+}
