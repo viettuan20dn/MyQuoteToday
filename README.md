@@ -17,6 +17,15 @@ npm run build
 
 Build output nằm trong `dist/`, phù hợp để deploy lên GitHub Pages.
 
+## CI/CD
+
+Workflow GitHub Actions nằm ở `.github/workflows/ci-cd.yml`.
+
+- Push hoặc pull request vào `dev`/`main`: chạy `npm ci` và `npm run build`.
+- Push vào `dev`: build xong sẽ deploy `dist/` lên GitHub Pages.
+
+Trong GitHub repository, vào `Settings -> Pages -> Build and deployment` và chọn source là `GitHub Actions`.
+
 ## Dữ liệu hiện tại
 
 - Quote mặc định nằm trong `src/data/quotes.ts`.
