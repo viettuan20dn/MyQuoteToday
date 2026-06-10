@@ -21,8 +21,11 @@ Build output nằm trong `dist/`, phù hợp để deploy lên GitHub Pages.
 
 Workflow GitHub Actions nằm ở `.github/workflows/ci-cd.yml`.
 
-- Push hoặc pull request vào `dev`/`main`: chạy `npm ci` và `npm run build`.
-- Push vào `dev`: build xong sẽ deploy `dist/` lên GitHub Pages.
+- Workflow không tự chạy khi push code.
+- Khi cần build/deploy, vào GitHub `Actions -> Manual build -> Run workflow`.
+- Chọn branch `dev`.
+- Input `deploy` mặc định là `true`, build xong sẽ deploy `dist/` lên GitHub Pages.
+- Nếu chạy workflow trên branch khác `dev`, workflow chỉ build và bỏ qua deploy.
 
 Trong GitHub repository, vào `Settings -> Pages -> Build and deployment` và chọn source là `GitHub Actions`.
 
