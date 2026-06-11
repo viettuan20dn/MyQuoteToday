@@ -2,3 +2,6 @@ node_modules/
 dist/
 tmp/
 .DS_Store
+.env.local
+.env.*.local
+docs/CREDENTIALS.local.md
