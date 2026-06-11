@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+env:
+  VITE_SUPABASE_URL: https://qexaeonqmqbzjaktlqkx.supabase.co
+  VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable__J8rq_lAvUGR8IA1ps4-cg_zlQxw3St
+
 jobs:
   build:
     name: Build
